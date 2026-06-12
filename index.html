@@ -97,7 +97,7 @@
             </div>
         </section>
 
-        <!-- PLAYER DE MÚSICA (YouTube Embed) -->
+        <!-- PLAYER DE MÚSICA -->
         <section id="music-player">
             <div class="player-container fade-in">
                 <div class="player-info">
@@ -107,23 +107,14 @@
                         <p class="song-name">Lourena e Sant - Undaiá</p>
                     </div>
                 </div>
-                <!-- 
-                    COMO TROCAR A MÚSICA:
-                    1. Abra o vídeo no YouTube
-                    2. Pegue o ID do vídeo (a parte depois de v= no link)
-                       Exemplo: https://youtube.com/watch?v=ABCDE12345
-                       O ID é: ABCDE12345
-                    3. Substitua "SEU_VIDEO_ID_AQUI" abaixo pelo ID
-                -->
-                <div class="youtube-player">
-                    <iframe 
-                        id="youtube-frame"
-                        src="" 
-                        title="Nossa Música"
-                        frameborder="0" 
-                        allow="autoplay; encrypted-media" 
-                        allowfullscreen>
-                    </iframe>
+                <div class="player-controls">
+                    <button id="play-btn" aria-label="Play/Pause">
+                        <span id="play-icon">▶</span>
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <span class="time" id="current-time">0:00</span>
                 </div>
             </div>
         </section>
@@ -136,7 +127,10 @@
 
     </main>
 
-    <!-- Áudio removido - usando YouTube embed -->
+    <!-- Áudio -->
+    <audio id="audio" preload="auto">
+        <source src="img/musica.mp3" type="audio/mpeg">
+    </audio>
 
     <script src="script.js"></script>
 </body>

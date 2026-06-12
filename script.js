@@ -5,21 +5,28 @@ const START_DATE = new Date('2026-04-11T18:00:00');
 // ===== ELEMENTOS DO DOM =====
 const splashScreen = document.getElementById('splash-screen');
 const mainContent = document.getElementById('main-content');
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play-btn');
+const playIcon = document.getElementById('play-icon');
+const progressBar = document.querySelector('.progress-bar');
+const progress = document.getElementById('progress');
+const currentTimeEl = document.getElementById('current-time');
 
 // ===== SPLASH SCREEN =====
-// Ao clicar na tela de entrada, revela o conteúdo e inicia a música
+// Ao clicar na tela de entrada, inicia a música e revela o conteúdo
 splashScreen.addEventListener('click', () => {
     // Esconde a splash screen
     splashScreen.classList.add('hidden');
     
     // Mostra o conteúdo principal
     mainContent.classList.remove('hidden');
-
-    // Carrega o YouTube com autoplay (funciona após interação do usuário)
-    const ytFrame = document.getElementById('youtube-frame');
-    if (ytFrame) {
-        ytFrame.src = 'https://www.youtube.com/embed/lxhqCcrnTv4?autoplay=1&loop=1&playlist=lxhqCcrnTv4';
-    }
+    
+    // Toca a música automaticamente (funciona porque o usuário clicou)
+    audio.play().then(() => {
+        playIcon.textContent = '⏸';
+    }).catch(() => {
+        playIcon.textContent = '▶';
+    });
 
     // Inicia as animações de scroll
     initScrollAnimations();
@@ -50,7 +57,6 @@ function updateCounter() {
         days--;
     }
     if (days < 0) {
-        // Pega o último dia do mês anterior
         const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
         days += lastMonth.getDate();
         months--;
@@ -72,6 +78,43 @@ function updateCounter() {
 // Atualiza o contador a cada segundo
 setInterval(updateCounter, 1000);
 updateCounter();
+
+// ===== PLAYER DE MÚSICA =====
+playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        playIcon.textContent = '⏸';
+    } else {
+        audio.pause();
+        playIcon.textContent = '▶';
+    }
+});
+
+// Atualiza a barra de progresso
+audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progress.style.width = percent + '%';
+        
+        const mins = Math.floor(audio.currentTime / 60);
+        const secs = Math.floor(audio.currentTime % 60);
+        currentTimeEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+});
+
+// Clique na barra de progresso para pular
+progressBar.addEventListener('click', (e) => {
+    const rect = progressBar.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = percent * audio.duration;
+});
+
+// Quando a música termina, reseta
+audio.addEventListener('ended', () => {
+    playIcon.textContent = '▶';
+    progress.style.width = '0%';
+    currentTimeEl.textContent = '0:00';
+});
 
 // ===== ANIMAÇÕES DE SCROLL (Fade-in) =====
 function initScrollAnimations() {
