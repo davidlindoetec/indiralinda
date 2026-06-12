@@ -1,33 +1,19 @@
 // ===== CONFIGURAÇÃO =====
-// Data de início do relacionamento (9 de abril de 2026)
-const START_DATE = new Date('2026-04-09T00:00:00');
+// Data de início do relacionamento (11 de abril de 2026 às 18h)
+const START_DATE = new Date('2026-04-11T18:00:00');
 
 // ===== ELEMENTOS DO DOM =====
 const splashScreen = document.getElementById('splash-screen');
 const mainContent = document.getElementById('main-content');
-const audio = document.getElementById('audio');
-const playBtn = document.getElementById('play-btn');
-const playIcon = document.getElementById('play-icon');
-const progressBar = document.querySelector('.progress-bar');
-const progress = document.getElementById('progress');
-const currentTimeEl = document.getElementById('current-time');
 
 // ===== SPLASH SCREEN =====
-// Ao clicar na tela de entrada, inicia a música e revela o conteúdo
+// Ao clicar na tela de entrada, revela o conteúdo
 splashScreen.addEventListener('click', () => {
     // Esconde a splash screen
     splashScreen.classList.add('hidden');
     
     // Mostra o conteúdo principal
     mainContent.classList.remove('hidden');
-    
-    // Tenta tocar a música (permitido após interação do usuário)
-    audio.play().then(() => {
-        playIcon.textContent = '⏸';
-    }).catch(() => {
-        // Se falhar, não faz nada — o usuário pode usar o botão play
-        playIcon.textContent = '▶';
-    });
 
     // Inicia as animações de scroll
     initScrollAnimations();
@@ -81,45 +67,6 @@ function updateCounter() {
 setInterval(updateCounter, 1000);
 updateCounter();
 
-// ===== PLAYER DE MÚSICA =====
-// Botão Play/Pause
-playBtn.addEventListener('click', () => {
-    if (audio.paused) {
-        audio.play();
-        playIcon.textContent = '⏸';
-    } else {
-        audio.pause();
-        playIcon.textContent = '▶';
-    }
-});
-
-// Atualiza a barra de progresso
-audio.addEventListener('timeupdate', () => {
-    if (audio.duration) {
-        const percent = (audio.currentTime / audio.duration) * 100;
-        progress.style.width = percent + '%';
-        
-        // Atualiza o tempo atual
-        const mins = Math.floor(audio.currentTime / 60);
-        const secs = Math.floor(audio.currentTime % 60);
-        currentTimeEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
-    }
-});
-
-// Clique na barra de progresso para pular
-progressBar.addEventListener('click', (e) => {
-    const rect = progressBar.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
-    audio.currentTime = percent * audio.duration;
-});
-
-// Quando a música termina, reseta o ícone
-audio.addEventListener('ended', () => {
-    playIcon.textContent = '▶';
-    progress.style.width = '0%';
-    currentTimeEl.textContent = '0:00';
-});
-
 // ===== ANIMAÇÕES DE SCROLL (Fade-in) =====
 function initScrollAnimations() {
     const fadeElements = document.querySelectorAll('.fade-in');
@@ -139,7 +86,7 @@ function initScrollAnimations() {
     fadeElements.forEach(el => observer.observe(el));
 }
 
-// ===== EFEITO PARALLAX SUAVE NO HERO (opcional) =====
+// ===== EFEITO PARALLAX SUAVE NO HERO =====
 window.addEventListener('scroll', () => {
     const hero = document.getElementById('hero');
     if (hero) {
