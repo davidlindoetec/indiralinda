@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== TELA DE ENTRADA (resolve o problema do autoplay) ===== -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="heart-pulse">❤️</div>
+            <h2>Nossa História</h2>
+            <p>Toque para começar</p>
+        </div>
+    </div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main id="main-content" class="hidden">
+
+        <!-- HERO -->
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Nossa História de Amor</h1>
+                <p class="hero-subtitle">Cada segundo ao seu lado é um presente</p>
+                
+                <!-- Contador -->
+                <div class="counter">
+                    <div class="counter-item">
+                        <span id="years">0</span>
+                        <small>Anos</small>
+                    </div>
+                    <div class="counter-item">
+                        <span id="months">0</span>
+                        <small>Meses</small>
+                    </div>
+                    <div class="counter-item">
+                        <span id="days">0</span>
+                        <small>Dias</small>
+                    </div>
+                    <div class="counter-item">
+                        <span id="hours">0</span>
+                        <small>Horas</small>
+                    </div>
+                    <div class="counter-item">
+                        <span id="minutes">0</span>
+                        <small>Minutos</small>
+                    </div>
+                    <div class="counter-item">
+                        <span id="seconds">0</span>
+                        <small>Segundos</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section id="timeline">
+            <h2 class="section-title fade-in">Nossos Momentos</h2>
+            <div class="timeline-container">
+
+                <!-- Momento 1 -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-img">
+                        <img src="img/momento1.jpg" alt="Nosso primeiro encontro">
+                    </div>
+                    <div class="timeline-text">
+                        <h3>Primeiro Encontro</h3>
+                        <span class="timeline-date">Abril 2026</span>
+                        <p>O dia em que tudo começou. Um olhar, um sorriso, e o mundo inteiro mudou.</p>
+                    </div>
+                </div>
+
+                <!-- Momento 2 -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-img">
+                        <img src="img/momento2.jpg" alt="Nosso primeiro passeio">
+                    </div>
+                    <div class="timeline-text">
+                        <h3>Primeiro Passeio Juntos</h3>
+                        <span class="timeline-date">Abril 2026</span>
+                        <p>Descobrimos que caminhar lado a lado era o nosso lugar favorito.</p>
+                    </div>
+                </div>
+
+                <!-- Momento 3 -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-img">
+                        <img src="img/momento3.jpg" alt="Um momento especial">
+                    </div>
+                    <div class="timeline-text">
+                        <h3>Um Momento Especial</h3>
+                        <span class="timeline-date">Maio 2026</span>
+                        <p>Aquele instante que ficou gravado para sempre na memória do coração.</p>
+                    </div>
+                </div>
+
+                <!-- Momento 4 -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-img">
+                        <img src="img/momento4.jpg" alt="Nosso lugar favorito">
+                    </div>
+                    <div class="timeline-text">
+                        <h3>Nosso Lugar Favorito</h3>
+                        <span class="timeline-date">Junho 2026</span>
+                        <p>Todo casal tem aquele cantinho que é só deles. Esse é o nosso.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="gallery">
+            <h2 class="section-title fade-in">Nossa Galeria</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in"><img src="img/foto1.jpg" alt="Foto 1"></div>
+                <div class="gallery-item fade-in"><img src="img/foto2.jpg" alt="Foto 2"></div>
+                <div class="gallery-item fade-in"><img src="img/foto3.jpg" alt="Foto 3"></div>
+                <div class="gallery-item fade-in"><img src="img/foto4.jpg" alt="Foto 4"></div>
+                <div class="gallery-item fade-in"><img src="img/foto5.jpg" alt="Foto 5"></div>
+                <div class="gallery-item fade-in"><img src="img/foto6.jpg" alt="Foto 6"></div>
+            </div>
+        </section>
+
+        <!-- PLAYER DE MÚSICA -->
+        <section id="music-player">
+            <div class="player-container fade-in">
+                <div class="player-info">
+                    <span class="music-icon">🎵</span>
+                    <div>
+                        <h4>Nossa Música</h4>
+                        <p class="song-name">Nome da Música - Artista</p>
+                    </div>
+                </div>
+                <div class="player-controls">
+                    <button id="play-btn" aria-label="Play/Pause">
+                        <span id="play-icon">▶</span>
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <span class="time" id="current-time">0:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Feito com ❤️ para você</p>
+            <p class="footer-date">Desde 09 de Abril de 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- Áudio (substitua pelo caminho da sua música) -->
+    <audio id="audio" preload="auto">
+        <source src="img/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

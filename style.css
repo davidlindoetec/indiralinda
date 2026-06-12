@@ -1,0 +1,475 @@
+/* ===== RESET & VARIÁVEIS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rosa: #d4a5a5;
+    --rosa-claro: #f5e6e8;
+    --branco: #ffffff;
+    --cinza-claro: #f7f7f7;
+    --cinza: #6b6b6b;
+    --texto: #333333;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--texto);
+    background-color: var(--branco);
+    overflow-x: hidden;
+}
+
+/* ===== SPLASH SCREEN ===== */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--rosa-claro), var(--branco));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    cursor: pointer;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#splash-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-content {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+}
+
+.splash-content h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--texto);
+    margin-bottom: 0.5rem;
+}
+
+.splash-content p {
+    color: var(--cinza);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.heart-pulse {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+#main-content {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+#main-content.hidden {
+    opacity: 0;
+}
+
+/* ===== HERO ===== */
+#hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Substitua pela sua foto de fundo */
+    background: url('img/hero-bg.jpg') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--texto);
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    color: var(--cinza);
+    font-weight: 300;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== CONTADOR ===== */
+.counter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.counter-item {
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    min-width: 70px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.counter-item span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--rosa);
+}
+
+.counter-item small {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cinza);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--texto);
+}
+
+/* ===== TIMELINE ===== */
+#timeline {
+    padding: 5rem 2rem;
+    background-color: var(--cinza-claro);
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-left: 2rem;
+}
+
+/* Linha vertical */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rosa);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+}
+
+/* Bolinha na linha */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.5rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--rosa);
+    border: 3px solid var(--branco);
+    box-shadow: 0 0 0 2px var(--rosa);
+}
+
+.timeline-img {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.timeline-text h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    color: var(--rosa);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timeline-text p {
+    margin-top: 0.5rem;
+    color: var(--cinza);
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* ===== GALERIA ===== */
+#gallery {
+    padding: 5rem 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ===== PLAYER DE MÚSICA ===== */
+#music-player {
+    padding: 3rem 2rem 5rem;
+    background-color: var(--cinza-claro);
+}
+
+.player-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.music-icon {
+    font-size: 2rem;
+}
+
+.player-info h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+}
+
+.song-name {
+    font-size: 0.8rem;
+    color: var(--cinza);
+    font-weight: 300;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--rosa);
+    color: var(--branco);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+#play-btn:hover {
+    background: #c09090;
+    transform: scale(1.05);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--rosa-claro);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: var(--rosa);
+    border-radius: 3px;
+    transition: width 0.3s linear;
+}
+
+.time {
+    font-size: 0.75rem;
+    color: var(--cinza);
+    min-width: 35px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--branco);
+    border-top: 1px solid var(--rosa-claro);
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: var(--cinza);
+}
+
+.footer-date {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    color: var(--rosa);
+}
+
+/* ===== ANIMAÇÃO FADE-IN (scroll) ===== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .counter-item {
+        min-width: 60px;
+        padding: 0.8rem;
+    }
+
+    .counter-item span {
+        font-size: 1.4rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item img {
+        height: 180px;
+    }
+
+    .timeline-img img {
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    .counter {
+        gap: 0.5rem;
+    }
+
+    .counter-item {
+        min-width: 50px;
+        padding: 0.6rem;
+    }
+
+    .counter-item span {
+        font-size: 1.2rem;
+    }
+
+    .counter-item small {
+        font-size: 0.6rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-controls {
+        flex-wrap: wrap;
+    }
+}
