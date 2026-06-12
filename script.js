@@ -7,13 +7,19 @@ const splashScreen = document.getElementById('splash-screen');
 const mainContent = document.getElementById('main-content');
 
 // ===== SPLASH SCREEN =====
-// Ao clicar na tela de entrada, revela o conteúdo
+// Ao clicar na tela de entrada, revela o conteúdo e inicia a música
 splashScreen.addEventListener('click', () => {
     // Esconde a splash screen
     splashScreen.classList.add('hidden');
     
     // Mostra o conteúdo principal
     mainContent.classList.remove('hidden');
+
+    // Carrega o YouTube com autoplay (funciona após interação do usuário)
+    const ytFrame = document.getElementById('youtube-frame');
+    if (ytFrame) {
+        ytFrame.src = 'https://www.youtube.com/embed/lxhqCcrnTv4?autoplay=1&loop=1&playlist=lxhqCcrnTv4';
+    }
 
     // Inicia as animações de scroll
     initScrollAnimations();
